@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>SchoolSphere</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: rgba(20, 29, 52, .82);
+      --panel-hover: rgba(29, 42, 72, .96);
+      --text: #f4f7ff;
+      --muted: #aab5cc;
+      --accent: #9aa8ff;
+      --border: rgba(174, 190, 230, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(83, 104, 205, .22), transparent 38%),
+        radial-gradient(ellipse at 90% 75%, rgba(106, 72, 180, .16), transparent 34%),
+        var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: min(1100px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 8px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+      font-size: 1.15rem;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #8295ff, #9875e8);
+      color: #0b1020;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    .header-note {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .hero {
+      padding: 82px 0 52px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      color: #b9c3ff;
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 14px;
+      font-size: clamp(2.8rem, 8vw, 5.3rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+    }
+
+    .hero p {
+      max-width: 590px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.7;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 10px 0 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -.035em;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .app-card {
+      position: relative;
+      display: flex;
+      min-height: 230px;
+      flex-direction: column;
+      padding: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--panel);
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    a.app-card:hover {
+      transform: translateY(-5px);
+      background: var(--panel-hover);
+      border-color: rgba(174, 190, 255, .4);
+    }
+
+    .app-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 24px;
+      border-radius: 15px;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .wiki .app-icon { background: rgba(83, 151, 255, .16); color: #8fc1ff; }
+    .connect .app-icon { background: rgba(170, 117, 255, .16); color: #c5a0ff; }
+    .resources .app-icon { background: rgba(77, 205, 157, .14); color: #79e0b9; }
+
+    .app-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      letter-spacing: -.035em;
+    }
+
+    .app-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.55;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 22px;
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .arrow { color: #b9c3ff; font-size: 1.15rem; }
+
+    .status {
+      color: #a9b4ca;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .coming-soon {
+      opacity: .76;
+      cursor: default;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 58px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    @media (max-width: 760px) {
+      .apps { grid-template-columns: 1fr; }
+      .app-card { min-height: 195px; }
+      .hero { padding-top: 62px; }
+      footer { flex-direction: column; }
+      .header-note { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="./index.html" aria-label="SchoolSphere home">
+        <span class="brand-mark">S</span>
+        <span>SchoolSphere</span>
+      </a>
+      <div class="header-note">Your connected school workspace</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">One place. Connected tools.</div>
+        <h1>Welcome to<br>SchoolSphere.</h1>
+        <p>Your central place to access the tools that help you learn, organise and work together.</p>
+      </section>
+
+      <section aria-labelledby="apps-title">
+        <div class="section-heading">
+          <h2 id="apps-title">Your applications</h2>
+          <span>Choose where to go</span>
+        </div>
+
+        <div class="apps">
+          <a class="app-card wiki" href="https://codeharbour2026.github.io/co-wiki/index.html">
+            <div class="app-icon" aria-hidden="true">W</div>
+            <h3>CO-Wiki</h3>
+            <p>Your personal knowledge base for terminology, how things work, code snippets and templates.</p>
+            <div class="card-bottom">
+              <span>Open CO-Wiki</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+
+          <a class="app-card connect" href="../connectU/index.html">
+            <div class="app-icon" aria-hidden="true">U</div>
+            <h3>connectU</h3>
+            <p>Work with your group, share ideas and collaborate on assignments together.</p>
+            <div class="card-bottom">
+              <span>Open connectU</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+
+          <div class="app-card resources coming-soon" aria-label="Resource Hub, coming soon">
+            <div class="app-icon" aria-hidden="true">R</div>
+            <h3>Resource Hub</h3>
+            <p>A shared place for useful school resources, materials and references.</p>
+            <div class="card-bottom">
+              <span class="status">Coming soon</span>
+              <span class="arrow" aria-hidden="true">⌛</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>SchoolSphere</span>
+      <span>A connected workspace for school.</span>
+    </footer>
+  </div>
+</body>
+</html>
